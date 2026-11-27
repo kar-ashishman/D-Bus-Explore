@@ -1,0 +1,15 @@
+g++ -std=c++17 -Wall -Wextra server.cpp -o thermostat_server $(pkg-config --cflags --libs sdbus-c++)
+
+# Executing server features
+busctl --user introspect org.example.Thermostat /org/example/Thermostat org.example.Thermostat
+busctl --user get-property org.example.Thermostat /org/example/Thermostat org.example.Thermostat CurrentTemperature
+busctl --user set-property org.example.Thermostat /org/example/Thermostat org.example.Thermostat TargetTemperature d 25.0
+busctl --user get-property org.example.Thermostat /org/example/Thermostat org.example.Thermostat TargetTemperature
+
+
+# MONITOR BUS
+busctl --user monitor org.example.Thermostat
+
+# METHOD CALLS
+busctl --user call org.example.Thermostat /org/example/Thermostat org.example.Thermostat SetTarget d 30.0
+busctl --user call org.example.Thermostat /org/example/Thermostat org.example.Thermostat SetTarget d 99.0
